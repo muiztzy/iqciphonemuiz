@@ -1,62 +1,90 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f"><title>MuizMusic</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KALZTZY PANEL</title>
 <style>
-:root{--bg:#080b10;--panel:#171d27;--blue:#39aaff;--muted:#a6b0bf;--white:#f6f8fc}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101e30 0,#090d14 330px,#080b10 760px);color:var(--white);font-family:Arial,system-ui,sans-serif;padding-bottom:155px}button,input{font:inherit}button{cursor:pointer;color:inherit}
-.status{height:42px;padding:9px 22px 0;display:flex;justify-content:space-between;font-size:13px;color:#eef6ff}.status-right{display:flex;gap:7px;align-items:center}
-.island{position:fixed;z-index:40;top:5px;left:50%;transform:translateX(-50%);height:37px;min-width:122px;background:#020306;border:1px solid #ffffff16;border-radius:25px;padding:4px 11px 4px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 5px 20px #0008;cursor:pointer}.island-cover{width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#185b94,#172236);display:grid;place-items:center;font-size:13px}.bars{display:flex;gap:2px;align-items:center;height:18px}.bars i{width:2px;border-radius:2px;background:#eaf5ff;height:7px;animation:wave .7s infinite alternate}.bars i:nth-child(2){height:14px;animation-delay:.1s}.bars i:nth-child(3){height:17px;animation-delay:.2s}.bars i:nth-child(4){height:10px;animation-delay:.3s}.bars i:nth-child(5){height:14px;animation-delay:.4s}.island.paused .bars i{animation-play-state:paused;opacity:.5}@keyframes wave{to{transform:scaleY(.45)}}
-main{max-width:780px;margin:auto;padding:18px 18px 25px}.topline{display:flex;align-items:center;justify-content:space-between;margin:18px 0 17px}.greeting{font-size:30px;font-weight:750;letter-spacing:-1px}.avatar{height:38px;width:38px;border-radius:50%;background:linear-gradient(135deg,#157ed1,#172d49);display:grid;place-items:center;font-weight:bold}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick{display:flex;align-items:center;gap:10px;background:#ffffff12;border-radius:8px;overflow:hidden;font-size:13px;font-weight:650;min-height:58px}.quick img,.quick-art{height:58px;width:58px;object-fit:cover;display:grid;place-items:center;background:linear-gradient(135deg,#174c76,#172133);font-size:23px}.section{margin-top:30px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.head h2{font-size:22px;margin:0;letter-spacing:-.5px}.link{background:none;border:0;color:#8ccaff;font-size:12px}.chips{display:flex;gap:8px;overflow:auto;margin-top:15px;scrollbar-width:none}.chip{border:0;border-radius:22px;background:#ffffff15;padding:9px 15px;font-size:12px;white-space:nowrap}.chip.active{background:#167ed1;color:white}
-.album-row{display:flex;gap:14px;overflow:auto;scrollbar-width:none;padding-bottom:5px}.album{width:142px;flex-shrink:0;cursor:pointer}.cover{width:142px;height:142px;border-radius:9px;display:grid;place-items:center;font-size:42px;box-shadow:0 9px 25px #0005;position:relative;overflow:hidden}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff22,transparent 55%,#0005)}.album b{display:block;font-size:13px;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.album small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.track-list{display:flex;flex-direction:column;gap:2px}.track{display:flex;align-items:center;gap:11px;padding:8px;border-radius:9px;min-width:0}.track:hover{background:#ffffff0b}.track-cover{height:48px;width:48px;border-radius:6px;display:grid;place-items:center;font-size:20px;flex-shrink:0}.track-meta{flex:1;min-width:0}.track-meta b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-meta small{font-size:11px;color:var(--muted);display:block;margin-top:4px}.track button{background:none;border:0;color:#dbe8f8;font-size:19px;padding:6px}.searchbox{display:flex;gap:9px;align-items:center;background:#ffffff13;border:1px solid #ffffff17;padding:13px;border-radius:10px;margin:14px 0}.searchbox input{background:none;border:0;outline:0;color:white;width:100%}.page{display:none}.page.active{display:block}.pill{border:1px solid #ffffff24;background:#ffffff0b;border-radius:20px;padding:9px 13px;font-size:12px}.empty{padding:24px;text-align:center;border:1px dashed #ffffff2b;border-radius:13px;color:var(--muted);font-size:13px;line-height:1.6}
-.player{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:740px;margin:auto;background:rgba(20,30,44,.9);border:1px solid #ffffff30;border-radius:13px;backdrop-filter:blur(25px);box-shadow:0 9px 35px #000b;overflow:hidden}.progress{height:2px;background:#ffffff20}.progress i{display:block;width:0;height:100%;background:#55baff}.player-inner{display:flex;align-items:center;gap:10px;padding:8px}.player-art{width:43px;height:43px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(135deg,#175c94,#172033);font-size:20px}.player-meta{flex:1;min-width:0}.player-meta b,.player-meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-meta b{font-size:12px}.player-meta small{font-size:10px;color:var(--muted);margin-top:4px}.player button{border:0;background:none;font-size:21px;padding:6px}.player .play{width:38px;height:38px;border-radius:50%;background:white;color:#0a111b;font-size:16px}
-.nav{position:fixed;z-index:35;bottom:calc(10px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:740px;margin:auto;background:rgba(25,34,47,.62);border:1px solid #d9eaff35;border-radius:30px;backdrop-filter:blur(28px) saturate(170%);box-shadow:0 10px 35px #0009;display:grid;grid-template-columns:repeat(4,1fr);padding:7px}.nav button{border:0;background:none;color:#b5c0cf;border-radius:23px;padding:7px 2px;display:flex;align-items:center;flex-direction:column;gap:4px;font-size:10px}.nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}.nav button.active{color:white;background:#168bff38;box-shadow:inset 0 0 15px #168bff24}.nav button.active svg{color:#65bdff;filter:drop-shadow(0 0 4px #168bff)}
-@media(min-width:600px){main{padding:25px}.album{width:160px}.cover{width:160px;height:160px}}
-</style></head>
+body{font-family:sans-serif;background:#0f172a;color:white;padding:15px}
+h1{text-align:center;color:#22c55e}
+.box{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:15px}
+input,select,button{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:none;font-size:15px}
+button{background:#22c55e;color:white;font-weight:bold}
+.card{background:#334155;padding:10px;border-radius:8px;margin-top:10px;font-size:13px}
+</style>
+</head>
 <body>
-<div class="status"><span id="clock">14:03</span><span class="status-right">♪　•••　▮▮▮　◉　▰</span></div>
-<div class="island paused" id="island" onclick="showPage('home')"><div class="island-cover" id="islandCover">♫</div><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>
-<main>
-<section class="page active" id="home">
- <div class="topline"><div class="greeting" id="greeting">Selamat siang</div><div class="avatar">M</div></div>
- <div class="quick-grid"><div class="quick" onclick="showPage('library')"><div class="quick-art">♥</div><span>Lagu Disukai</span></div><div class="quick"><div class="quick-art">♫</div><span>Mix Harian</span></div><div class="quick"><div class="quick-art">☾</div><span>Musik Santai</span></div><div class="quick"><div class="quick-art">⚡</div><span>Musik Energi</span></div></div>
- <div class="chips"><button class="chip active">Semua</button><button class="chip">Musik</button><button class="chip">Podcast</button></div>
- <section class="section"><div class="head"><h2>Baru diputar</h2><button class="link" onclick="showPage('library')">Lihat semua</button></div><div class="album-row" id="recentAlbums"></div></section>
- <section class="section"><div class="head"><h2>Direkomendasikan untukmu</h2><button class="link" onclick="showPage('library')">Lihat semua</button></div><div class="album-row" id="recommendAlbums"></div></section>
- <section class="section"><div class="head"><h2>Lagu pilihan</h2><button class="link" onclick="showPage('library')">Semua</button></div><div class="track-list" id="homeTracks"></div></section>
- <section class="section"><div class="head"><h2>Playlist kamu</h2></div><div class="empty">Buat playlist dari lagu-lagu MP3 yang kamu tambahkan di Pustaka.</div></section>
-</section>
-<section class="page" id="search"><div class="topline"><div class="greeting">Cari</div></div><div class="searchbox">⌕ <input id="searchInput" placeholder="Apa yang ingin kamu putar?"></div><div class="head"><h2>Hasil pencarian</h2></div><div class="track-list" id="searchResults"><div class="empty">Cari judul lagu di koleksi musikmu.</div></div></section>
-<section class="page" id="library"><div class="topline"><div class="greeting">Pustaka</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px"><button class="pill" onclick="document.getElementById('files').click()">＋ Tambah MP3</button><button class="pill" onclick="filterFav=false;render()">Semua</button><button class="pill" onclick="filterFav=true;render()">♥ Disukai</button></div><div class="track-list" id="libraryTracks"></div><p style="font-size:11px;color:var(--muted)">Tambahkan file MP3 milikmu. File diputar langsung dari perangkat.</p></section>
-<section class="page" id="you"><div class="topline"><div class="greeting">Kamu</div></div><div class="empty">Selamat datang di MuizMusic.<br>Musikmu, suasanamu, gayamu.</div></section>
-</main>
-<input id="files" type="file" accept="audio/*" multiple hidden>
-<div class="player"><div class="progress"><i id="progress"></i></div><div class="player-inner"><div class="player-art" id="playerArt">♫</div><div class="player-meta"><b id="nowTitle">Pilih lagu untuk diputar</b><small id="nowArtist">MuizMusic</small></div><button id="likeBtn">♡</button><button class="play" id="playBtn">▶</button><button id="nextBtn">»</button></div></div>
-<nav class="nav"><button class="active" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Beranda</button><button data-page="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>Cari</button><button data-page="library"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M13 5v14l7-3V2z"/></svg>Pustaka</button><button data-page="you"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 3.5-6 8-6s7 2 8 6"/></svg>Kamu</button></nav>
-<audio id="audio" preload="none"></audio>
+<h1>KALZTZY PANEL</h1>
+
+<div class="box">
+<h3>Setting API</h3>
+<input type="password" id="apiKey" placeholder="ld90e6-sylxw4-2mk5wf-2uu7sx-on2g8b">
+<button onclick="cekSaldo()">CEK SALDO</button>
+<p id="saldo">Saldo: -</p>
+</div>
+
+<div class="box">
+<h3>Order Baru</h3>
+<input type="number" id="serviceId" placeholder="ID Layanan (contoh: 1234)">
+<input type="text" id="link" placeholder="Link Target (contoh: link TikTok / Saluran WA)">
+<input type="number" id="qty" placeholder="Jumlah (contoh: 1000)">
+<button onclick="buatOrder()">BUAT ORDER</button>
+<p id="hasilOrder"></p>
+</div>
+
+<div class="box">
+<h3>Cek Status Order</h3>
+<input type="number" id="orderId" placeholder="ID Order">
+<button onclick="cekStatus()">CEK STATUS</button>
+<p id="hasilStatus"></p>
+</div>
+
+<div class="box">
+<h3>Daftar Layanan</h3>
+<button onclick="loadLayanan()">LIHAT SEMUA LAYANAN</button>
+<div id="listLayanan"></div>
+</div>
+
 <script>
-const demos=[
- {title:'SoundHelix Song 1',artist:'SoundHelix · Demo',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',emoji:'🌌',bg:'linear-gradient(135deg,#1d4d7c,#101629)'},
- {title:'SoundHelix Song 2',artist:'SoundHelix · Demo',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',emoji:'🌊',bg:'linear-gradient(135deg,#146c83,#102139)'},
- {title:'SoundHelix Song 3',artist:'SoundHelix · Demo',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',emoji:'🌃',bg:'linear-gradient(135deg,#51417d,#101629)'}
-];
-let tracks=demos.map(x=>({...x,fav:false,demo:true})),current=-1,filterFav=false;
-const $=s=>document.querySelector(s),audio=$('#audio');
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function albumCard(t,i){return `<div class="album" onclick="playTrack(${i})"><div class="cover" style="background:${t.bg||'linear-gradient(135deg,#18558a,#111a29)'}">${t.emoji||'♫'}</div><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></div>`}
-function trackRow(t,i){return `<div class="track"><div class="track-cover" style="background:${t.bg||'linear-gradient(135deg,#18558a,#111a29)'}">${t.emoji||'♫'}</div><div class="track-meta" onclick="playTrack(${i})"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></div><button onclick="toggleFav(${i})">${t.fav?'♥':'♡'}</button><button onclick="playTrack(${i})">▶</button></div>`}
-function render(){let all=tracks.map(trackRow).join('');$('#homeTracks').innerHTML=all;$('#libraryTracks').innerHTML=tracks.map((t,i)=>({t,i})).filter(x=>!filterFav||x.t.fav).map(x=>trackRow(x.t,x.i)).join('')||'<div class="empty">Belum ada lagu favorit.</div>';$('#recommendAlbums').innerHTML=tracks.map(albumCard).join('');$('#recentAlbums').innerHTML=current>=0?albumCard(tracks[current],current):tracks.slice(0,3).map((t,i)=>albumCard(t,i)).join('');if(current>=0){let t=tracks[current];$('#nowTitle').textContent=t.title;$('#nowArtist').textContent=t.artist;$('#playerArt').textContent=t.emoji||'♫';$('#playerArt').style.background=t.bg||'';$('#islandCover').textContent=t.emoji||'♫';$('#likeBtn').textContent=t.fav?'♥':'♡'}}
-function playTrack(i){current=i;audio.src=tracks[i].url;audio.play().then(()=>{$('#playBtn').textContent='Ⅱ';$('#island').classList.remove('paused')}).catch(()=>{alert('Lagu demo perlu koneksi internet. Coba lagi saat internet aktif.')});render()}
-function toggleFav(i){tracks[i].fav=!tracks[i].fav;render()}
-$('#playBtn').onclick=()=>{if(current<0){playTrack(0);return}if(audio.paused){audio.play().then(()=>$('#island').classList.remove('paused')).catch(()=>{});$('#playBtn').textContent='Ⅱ'}else{audio.pause();$('#playBtn').textContent='▶';$('#island').classList.add('paused')}};
-$('#nextBtn').onclick=()=>playTrack((current+1)%tracks.length);
-$('#likeBtn').onclick=()=>{if(current>=0)toggleFav(current)};
-audio.onplay=()=>{$('#playBtn').textContent='Ⅱ';$('#island').classList.remove('paused')};audio.onpause=()=>{$('#playBtn').textContent='▶';$('#island').classList.add('paused')};audio.ontimeupdate=()=>$('#progress').style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%';audio.onended=()=>playTrack((current+1)%tracks.length);
-$('#files').onchange=e=>{[...e.target.files].forEach(f=>tracks.push({title:f.name.replace(/\.[^.]+$/,''),artist:'File lokal',url:URL.createObjectURL(f),emoji:'🎵',fav:false,bg:'linear-gradient(135deg,#1b6398,#151c2a)'}));render();showPage('library');e.target.value=''};
-$('#searchInput').oninput=e=>{let q=e.target.value.toLowerCase();$('#searchResults').innerHTML=tracks.map((t,i)=>({t,i})).filter(x=>(x.t.title+' '+x.t.artist).toLowerCase().includes(q)).map(x=>trackRow(x.t,x.i)).join('')||'<div class="empty">Tidak ditemukan.</div>'};
-function clock(){let d=new Date();$('#clock').textContent=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false});let h=d.getHours();$('#greeting').textContent=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam'}clock();setInterval(clock,30000);render();
-</script></body></html>
+const BASE = "https://fayupedia.id/api";
+
+async function cekSaldo(){
+  let key = document.getElementById('apiKey').value;
+  let res = await fetch(`${BASE}/balance?key=${key}&action=balance`);
+  let data = await res.json();
+  document.getElementById('saldo').innerText = "Saldo: Rp " + (data.balance || JSON.stringify(data));
+}
+
+async function buatOrder(){
+  let key = document.getElementById('apiKey').value;
+  let service = document.getElementById('serviceId').value;
+  let link = document.getElementById('link').value;
+  let qty = document.getElementById('qty').value;
+  let res = await fetch(`${BASE}/order?key=${key}&action=add&service=${service}&link=${encodeURIComponent(link)}&quantity=${qty}`);
+  let data = await res.json();
+  document.getElementById('hasilOrder').innerText = "Hasil: " + JSON.stringify(data);
+}
+
+async function cekStatus(){
+  let key = document.getElementById('apiKey').value;
+  let id = document.getElementById('orderId').value;
+  let res = await fetch(`${BASE}/status?key=${key}&action=status&order=${id}`);
+  let data = await res.json();
+  document.getElementById('hasilStatus').innerText = JSON.stringify(data);
+}
+
+async function loadLayanan(){
+  let key = document.getElementById('apiKey').value;
+  let res = await fetch(`${BASE}/services?key=${key}&action=services`);
+  let data = await res.json();
+  let html = "";
+  // Fayu Pedia kadang ngirim array langsung
+  let list = Array.isArray(data) ? data : (data.data || []);
+  list.slice(0,100).forEach(s=>{
+    html += `<div class="card"><b>ID: ${s.id || s.service} - ${s.name}</b><br>Harga: ${s.rate} | Min: ${s.min} Max: ${s.max}</div>`;
+  });
+  document.getElementById('listLayanan').innerHTML = html || "Gagal load, cek API Key mu";
+}
+</script>
+</body>
+</html>
